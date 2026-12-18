@@ -390,5 +390,15 @@ namespace MaintenanceJournal
 			VM.DoubleClickDataGrid(sender, e);
 		}
 
+		private void PreviousDayButton_Click(object sender, RoutedEventArgs e)
+		{
+			VM.PreviousDay();
+		}
+
+		private void NextDayButton_Click(object sender, RoutedEventArgs e)
+		{
+			VM.NextDay();
+		}
+
 	}
 }

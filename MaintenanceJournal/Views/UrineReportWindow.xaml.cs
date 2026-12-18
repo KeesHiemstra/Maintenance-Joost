@@ -15,7 +15,7 @@ namespace MaintenanceJournal.Views
 			InitializeComponent();
 		}
 
-		private void Window_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+		private void Window_KeyUp(object sender, KeyEventArgs e)
 		{
 			if (e.Key == Key.Escape)
 			{

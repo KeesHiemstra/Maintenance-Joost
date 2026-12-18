@@ -373,15 +373,62 @@ namespace MaintenanceJournal.ViewModels
 
 			Filtered = new ObservableCollection<Journal>(BuildFilter());
 			View.MainDataGrid.ItemsSource = Filtered;
+
+			if (View.FilterFromDatePicker.SelectedDate != null &&
+				View.FilterToDatePicker.SelectedDate != null &&
+				(View.FilterFromDatePicker.SelectedDate == View.FilterToDatePicker.SelectedDate))
+			{
+				View.DayBorder.Visibility = Visibility.Visible;
+				View.PreviousDayButton.Visibility = Visibility.Visible;
+				View.NextDayButton.Visibility = Visibility.Visible;
+			}
+			else
+			{
+				View.DayBorder.Visibility = Visibility.Collapsed;
+				View.PreviousDayButton.Visibility = Visibility.Collapsed;
+				View.NextDayButton.Visibility = Visibility.Collapsed;
+			}
+
 			UpdateFilterText();
 		}
 
 		internal void ClearFilter()
 		{
+			View.FilterFromDatePicker.SelectedDate = null;
+			View.FilterToDatePicker.SelectedDate = null;
+			View.DayBorder.Visibility = Visibility.Collapsed;
+			View.PreviousDayButton.Visibility = Visibility.Collapsed;
+			View.NextDayButton.Visibility = Visibility.Collapsed;
+
 			View.MainDataGrid.ItemsSource = null;
 			View.MainDataGrid.ItemsSource = Journals;
 			Filtered = null;
+
 			UpdateFilterText();
+		}
+
+		internal void PreviousDay()
+		{
+			if (View.FilterFromDatePicker.SelectedDate != null)
+			{
+				View.FilterFromDatePicker.SelectedDate = 
+					View.FilterFromDatePicker.SelectedDate.Value.AddDays(-1);
+				View.FilterToDatePicker.SelectedDate = 
+					View.FilterToDatePicker.SelectedDate.Value.AddDays(-1);
+				ApplyFilter();
+			}
+		}
+
+		internal void NextDay()
+		{
+			if (View.FilterFromDatePicker.SelectedDate != null)
+			{
+				View.FilterFromDatePicker.SelectedDate =
+					View.FilterFromDatePicker.SelectedDate.Value.AddDays(1);
+				View.FilterToDatePicker.SelectedDate =
+					View.FilterToDatePicker.SelectedDate.Value.AddDays(1);
+				ApplyFilter();
+			}
 		}
 
 		internal void UpdateFilterText()

@@ -1,5 +1,8 @@
 ﻿Version history of Maintenance Journal.
 ----------------------------------------
+Version 2.1.5.38 (2026-12-18)
+* Added buttons to move the selected day to the previous or next day.
+
 Version 2.1.4.37 (2026-04-26)
 * Bug fix: The ShowAge extension method for DateTime did not work correctly.
 * Bug fix: Count weekly counts in Ejaculation report.

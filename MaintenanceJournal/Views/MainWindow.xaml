@@ -9,7 +9,7 @@
   xmlns:vm="clr-namespace:MaintenanceJournal.ViewModels"
   Title="Journal maintenance"
   Width="1000"
-  Height="450"
+  Height="480"
   Closing="Window_Closing"
   mc:Ignorable="d">
 
@@ -187,18 +187,43 @@
             Margin="0,0,10,0"
             FirstDayOfWeek="Monday" />
 
-          <Button
+					<Border
+						x:Name="DayBorder"
+            BorderThickness="0"
+            Visibility="Hidden">
+						<StackPanel Orientation="Horizontal">
+					    <Button
+						    Name="PreviousDayButton"
+					      Width="20"
+						    Margin="0,0,10,0"
+						    Click="PreviousDayButton_Click"
+						    Content="&lt;"
+                Visibility="Collapsed" />
+
+					    <Button
+						    Name="NextDayButton"
+					      Width="20"
+						    Margin="0,0,10,0"
+						    Click="NextDayButton_Click"
+						    Content="&gt;"
+                Visibility="Collapsed" />
+						</StackPanel>
+					</Border>
+
+					<Button
             Name="ApplyButton"
             Width="40"
             Margin="0,0,10,0"
             Click="ApplyButton_Click"
             Content="Filter" />
-          <Button
+
+					<Button
             Name="ClearButton"
             Width="40"
             Margin="0,0,10,0"
             Click="ClearButton_Click"
             Content="Clear" />
+					
           <Border
             x:Name="GotoBorder"
             BorderThickness="0"
